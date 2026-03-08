@@ -1,14 +1,30 @@
 {% extends "_includes/layout.njk" %}
-{% set title = "Introduction" %}
-{% set description = "UI components inspired by Kenya Hara's design philosophy. Emptiness as potential. Restraint as eloquence. Pure CSS on Tailwind v4." %}
+{% set description = "Pure CSS components on Tailwind v4. Inspired by Kenya Hara's design philosophy." %}
 
 {% block content %}
 
-  <code>npm install shiroui@github:newlix/shiroui</code>
+  <h1>Shiro UI</h1>
 
-  <div class="mt-8 flex items-center gap-4">
-    <a href="{{ base }}installation.html" class="btn-filled">Get Started</a>
-    <a href="{{ base }}components/kitchen-sink.html" class="btn-ghost">View Components</a>
-  </div>
+  <p class="mt-16">
+    Pure CSS components on Tailwind v4.<br>
+    Inspired by Kenya Hara's design philosophy.
+  </p>
+
+  <dl class="mt-12">
+    <dt>Emptiness</dt>
+    <dd>Generous padding and line-height. Components breathe.</dd>
+    <dt>Restraint</dt>
+    <dd>Warm monochrome. One chromatic accent — vermillion.</dd>
+    <dt>Ma</dt>
+    <dd>Intentionally wide spacing between elements.</dd>
+    <dt>Materiality</dt>
+    <dd>Flat surfaces. No shadows. Pencil-thin borders.</dd>
+    <dt>Precision</dt>
+    <dd>Zero border-radius. Pure rectangles.</dd>
+  </dl>
+
+  <p class="mt-12"><code>npm install shiroui@github:newlix/shiroui</code></p>
+
+  <p class="mt-12"><a href="{{ base }}installation.html">Installation</a></p>
 
 {% endblock %}
