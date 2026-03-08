@@ -7,7 +7,6 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-white: #fff;
     --spacing: 0.25rem;
     --container-xl: 36rem;
     --container-2xl: 42rem;
@@ -219,9 +218,6 @@
   --surface-3: oklch(0.5 0 0 / 0.07);
   --surface-4: oklch(0.5 0 0 / 0.1);
   --panel-border: oklch(0 0 0 / 0.04);
-  --panel-ring: none;
-  --float-ring-color: oklch(0 0 0 / 0.05);
-  --float-ring: none;
   --backdrop-bg: oklch(0 0 0 / 0.3);
   --shadow-sm: none;
   --shadow: none;
@@ -1010,6 +1006,10 @@
       .navbar .navbar-nav a[aria-current="page"], .navbar .navbar-nav a.active {
         text-decoration: underline;
       }
+      .navbar .navbar-nav a:focus-visible, .navbar .navbar-nav button:focus-visible {
+        outline: 2px solid Highlight;
+        box-shadow: none;
+      }
       .navbar .navbar-nav button:disabled, .navbar .navbar-nav button[aria-disabled="true"] {
         color: GrayText;
         opacity: 1;
@@ -1159,6 +1159,12 @@
         width: 40%;
         background: var(--color-foreground);
         animation: indeterminate 1.5s var(--ease) infinite;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-indeterminate > div {
+        animation: none;
+        width: 100%;
       }
     }
     @media (forced-colors: active) {
@@ -1791,7 +1797,7 @@
         content: "";
         position: absolute;
         border-radius: calc(infinity * 1px);
-        background-color: var(--color-white);
+        background: var(--color-primary-foreground);
         top: 2px;
         left: 2px;
         width: 20px;
@@ -1823,7 +1829,7 @@
         }
       }
       &[aria-invalid="true"] {
-        background: oklch(from var(--color-foreground) l c h / 0.15);
+        background: oklch(0.145 0 0 / 0.15);
         &:checked {
           background: var(--color-foreground);
         }

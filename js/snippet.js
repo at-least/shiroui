@@ -4,16 +4,24 @@
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".snippet > header > button[aria-label]");
     if (!btn) return;
+    if (btn.dataset.copying) return;
     const snippet = btn.closest(".snippet");
     if (!snippet) return;
     const pre = snippet.querySelector("pre[data-active]") || snippet.querySelector("pre");
     if (!pre) return;
     const code = pre.querySelector("code");
     const text = (code || pre).textContent;
+    if (!navigator.clipboard) return;
+    btn.dataset.copying = "1";
+    const orig = btn.textContent;
     navigator.clipboard.writeText(text).then(() => {
-      const orig = btn.textContent;
       btn.textContent = "Copied";
-      setTimeout(() => { btn.textContent = orig; }, 1500);
+      setTimeout(() => {
+        btn.textContent = orig;
+        delete btn.dataset.copying;
+      }, 1500);
+    }).catch(() => {
+      delete btn.dataset.copying;
     });
   });
 

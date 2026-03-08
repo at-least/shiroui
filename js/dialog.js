@@ -3,36 +3,38 @@
   function closeDialog(dialog) {
     if (!dialog.open) return;
     dialog.setAttribute("data-closing", "");
-    const animations = dialog.getAnimations();
+    var animations = dialog.getAnimations();
     if (animations.length === 0) {
       dialog.close();
       dialog.removeAttribute("data-closing");
       return;
     }
-    Promise.all(animations.map((a) => a.finished)).then(() => {
+    Promise.all(animations.map(function (a) { return a.finished; })).then(function () {
       dialog.close();
+      dialog.removeAttribute("data-closing");
+    }).catch(function () {
+      if (dialog.open) dialog.close();
       dialog.removeAttribute("data-closing");
     });
   }
 
-  document.addEventListener("click", (e) => {
-    const closeBtn = e.target.closest(".dialog-close");
+  document.addEventListener("click", function (e) {
+    var closeBtn = e.target.closest(".dialog-close");
     if (closeBtn) {
-      const dialog = closeBtn.closest("dialog");
+      var dialog = closeBtn.closest("dialog");
       if (dialog) closeDialog(dialog);
+      return;
     }
-  });
-
-  document.addEventListener("click", (e) => {
-    const dialog = e.target.closest("dialog");
+    var dialog = e.target.closest("dialog");
     if (dialog && dialog.open && e.target === dialog) {
       closeDialog(dialog);
     }
   });
 
-  document.addEventListener("keydown", (e) => {
+  document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      const dialog = document.querySelector("dialog[open]");
+      var openDialogs = document.querySelectorAll("dialog[open]");
+      var dialog = openDialogs.length ? openDialogs[openDialogs.length - 1] : null;
       if (dialog) {
         e.preventDefault();
         closeDialog(dialog);

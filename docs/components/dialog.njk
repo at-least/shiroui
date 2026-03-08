@@ -49,6 +49,9 @@
   {% call example("Destructive") %}
 <button class="btn-outlined" onclick="document.getElementById('ex-dialog-del').showModal()">Delete</button>
 <dialog id="ex-dialog-del">
+  <button class="dialog-close" aria-label="Close">
+    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
   <header>
     <h2>Delete item?</h2>
     <p>This action cannot be undone.</p>

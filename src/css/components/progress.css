@@ -24,6 +24,13 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate > div {
+    animation: none;
+    width: 100%;
+  }
+}
+
 @media (forced-colors: active) {
   .progress,
   .progress-indeterminate {
