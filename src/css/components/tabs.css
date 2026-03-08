@@ -23,6 +23,9 @@
   &:hover {
     color: var(--color-foreground);
   }
+  &:active:not([aria-selected="true"]):not(.active) {
+    background: var(--surface-2);
+  }
   &[aria-selected="true"],
   &.active {
     color: var(--color-foreground);

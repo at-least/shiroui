@@ -31,6 +31,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && sidebar.hasAttribute("data-open")) {
+      if (document.querySelector("dialog[open]")) return;
       close();
     }
   });

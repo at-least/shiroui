@@ -27,6 +27,16 @@ Items that need user input before proceeding.
 - **Options**: A) Add Selectors sections to all six. B) Remove Selectors sections from all pages (less consistent but less maintenance).
 - **Status**: Skipped
 
+## src/css/shiroui.css — dark mode not implemented
+- **Problem**: CLAUDE.md documents dark mode as "class-based (`.dark` on `<html>`). All CSS variables swap in `.dark {}` block." However, no `.dark {}` block exists anywhere in the source. The feature is documented but not implemented.
+- **Options**: A) Implement dark mode token overrides. B) Remove the dark mode claim from CLAUDE.md until it's built.
+- **Status**: Skipped
+
+## src/css/components/elements.css — hard-coded colors in SVG data URIs
+- **Problem**: Select chevron (`stroke='%23888580'`), checkbox check/indeterminate (`stroke='white'`), and radio dot (`fill='white'`) use literal colors in data URIs. These cannot adapt to theme overrides or dark mode. Would need `mask-image` + `background-color: var(--token)` approach.
+- **Options**: A) Migrate to mask-image pattern now. B) Defer until dark mode is implemented.
+- **Status**: Skipped
+
 ## docs — typography inconsistency in macros.njk
 - **Problem**: The `example` macro renders labels as `<h3>` at 16px/500 weight, but CLAUDE.md specifies H3 as 14px/400. The docs headings are intentionally larger than the component library's typography, but this divergence is undocumented.
 - **Options**: A) Change macro to 14px/400 to match CLAUDE.md. B) Document that docs-specific styles intentionally differ from the component typography.

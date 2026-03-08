@@ -897,6 +897,9 @@
       &:hover {
         color: var(--color-tertiary-foreground);
       }
+      &:active {
+        background: var(--surface-2);
+      }
       &:focus-visible {
         box-shadow: var(--focus-ring);
         outline: 2px solid transparent;
@@ -978,6 +981,9 @@
           &:hover {
             color: var(--color-foreground);
           }
+          &:active {
+            background: var(--surface-2);
+          }
           &[aria-current="page"], &.active {
             color: var(--color-foreground);
             font-weight: 500;
@@ -1010,7 +1016,7 @@
         outline: 2px solid Highlight;
         box-shadow: none;
       }
-      .navbar .navbar-nav button:disabled, .navbar .navbar-nav button[aria-disabled="true"] {
+      .navbar .navbar-nav a[aria-disabled="true"], .navbar .navbar-nav button:disabled, .navbar .navbar-nav button[aria-disabled="true"] {
         color: GrayText;
         opacity: 1;
       }
@@ -1037,6 +1043,9 @@
         transition: color var(--transition-fast) var(--ease), background-color var(--transition-fast) var(--ease);
         &:hover {
           color: var(--color-foreground);
+        }
+        &:active:not([aria-current="page"]):not(.active) {
+          background: var(--surface-2);
         }
         &[aria-current="page"], &.active {
           color: var(--color-foreground);
@@ -1105,6 +1114,9 @@
         transition: background-color var(--transition-fast) var(--ease), color var(--transition-fast) var(--ease);
         &:hover {
           color: var(--color-tertiary-foreground);
+        }
+        &:active {
+          background: var(--surface-2);
         }
         &:focus-visible {
           box-shadow: var(--focus-ring);
@@ -1243,6 +1255,9 @@
       transition: color var(--transition-fast) var(--ease), background-color var(--transition-fast) var(--ease);
       &:hover {
         color: var(--color-foreground);
+      }
+      &:active:not([aria-selected="true"]):not(.active) {
+        background: var(--surface-2);
       }
       &[aria-selected="true"], &.active {
         color: var(--color-foreground);

@@ -1,17 +1,37 @@
 // Popover — shiroui
 (function () {
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[popovertarget]");
+  document.addEventListener("click", function (e) {
+    var trigger = e.target.closest("[popovertarget]");
     if (!trigger) return;
 
-    const targetId = trigger.getAttribute("popovertarget");
-    const popover = document.getElementById(targetId);
+    var targetId = trigger.getAttribute("popovertarget");
+    var popover = document.getElementById(targetId);
     if (!popover) return;
 
-    // Positioning: place below the trigger
-    const rect = trigger.getBoundingClientRect();
+    // Only position when opening, not closing
+    if (!popover.matches(":popover-open")) return;
+
+    var rect = trigger.getBoundingClientRect();
     popover.style.position = "fixed";
-    popover.style.top = `${rect.bottom + 4}px`;
-    popover.style.left = `${rect.left}px`;
+
+    var popRect = popover.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+
+    var top = rect.bottom + 4;
+    var left = rect.left;
+
+    // Flip above if it would overflow below
+    if (top + popRect.height > vh) {
+      top = rect.top - popRect.height - 4;
+    }
+    // Clamp left so it doesn't overflow right edge
+    if (left + popRect.width > vw) {
+      left = vw - popRect.width - 8;
+    }
+    if (left < 8) left = 8;
+
+    popover.style.top = top + "px";
+    popover.style.left = left + "px";
   });
 })();

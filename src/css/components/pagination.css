@@ -16,6 +16,9 @@
     &:hover {
       color: var(--color-foreground);
     }
+    &:active:not([aria-current="page"]):not(.active) {
+      background: var(--surface-2);
+    }
     &[aria-current="page"],
     &.active {
       color: var(--color-foreground);

@@ -18,7 +18,7 @@
     tab.setAttribute("aria-selected", "true");
     tab.classList.add("active");
 
-    const container = tabs.parentElement;
+    const container = tabs.closest("[data-tabs]") || tabs.parentElement;
     if (!container) return;
 
     container.querySelectorAll(".tab-panel").forEach((panel) => {

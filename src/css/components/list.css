@@ -27,6 +27,9 @@
   &:hover {
     color: var(--color-tertiary-foreground);
   }
+  &:active {
+    background: var(--surface-2);
+  }
   &:focus-visible {
     box-shadow: var(--focus-ring);
     outline: 2px solid transparent;
