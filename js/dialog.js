@@ -1,20 +1,23 @@
 // Dialog — shiroui
 (function () {
   function closeDialog(dialog) {
-    if (!dialog.open) return;
+    if (!dialog.open || dialog.hasAttribute("data-closing")) return;
     dialog.setAttribute("data-closing", "");
-    var animations = dialog.getAnimations();
-    if (animations.length === 0) {
-      dialog.close();
-      dialog.removeAttribute("data-closing");
-      return;
-    }
-    Promise.all(animations.map(function (a) { return a.finished; })).then(function () {
-      dialog.close();
-      dialog.removeAttribute("data-closing");
-    }).catch(function () {
-      if (dialog.open) dialog.close();
-      dialog.removeAttribute("data-closing");
+    // Wait one frame so the browser starts the data-closing animation
+    requestAnimationFrame(function () {
+      var animations = dialog.getAnimations();
+      if (animations.length === 0) {
+        dialog.close();
+        dialog.removeAttribute("data-closing");
+        return;
+      }
+      Promise.all(animations.map(function (a) { return a.finished; })).then(function () {
+        dialog.close();
+        dialog.removeAttribute("data-closing");
+      }).catch(function () {
+        if (dialog.open) dialog.close();
+        dialog.removeAttribute("data-closing");
+      });
     });
   }
 

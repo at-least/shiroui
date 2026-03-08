@@ -13,6 +13,8 @@
 
     var rect = trigger.getBoundingClientRect();
     popover.style.position = "fixed";
+    popover.style.top = "0";
+    popover.style.left = "0";
 
     var popRect = popover.getBoundingClientRect();
     var vw = window.innerWidth;
