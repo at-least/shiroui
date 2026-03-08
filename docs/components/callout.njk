@@ -1,0 +1,33 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Callout" %}
+{% set description = "A quiet notice — distinguished by a thin left border, like a marginal annotation." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.callout</code></dt>
+    <dd>Notice block with left border. Supports an optional leading icon and bold title.</dd>
+  </dl>
+
+  {% call example("Default") %}
+<div class="callout">
+  <div>
+    <strong>Note</strong>
+    Components are scoped inside <code>.shiro</code>. Add this class to an ancestor element.
+  </div>
+</div>
+  {% endcall %}
+
+  {% call example("With Icon") %}
+<div class="callout">
+  <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+  <div>
+    <strong>Important</strong>
+    This action cannot be undone. Please review before proceeding.
+  </div>
+</div>
+  {% endcall %}
+
+{% endblock %}

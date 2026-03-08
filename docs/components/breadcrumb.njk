@@ -1,0 +1,22 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Breadcrumb" %}
+{% set description = "A path trail — small, quiet, separated by slashes." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.breadcrumb</code></dt>
+    <dd>Container with auto-inserted slash separators. Last child is highlighted.</dd>
+  </dl>
+
+  {% call example("Default") %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="#">Home</a>
+  <a href="#">Components</a>
+  <span>Breadcrumb</span>
+</nav>
+  {% endcall %}
+
+{% endblock %}

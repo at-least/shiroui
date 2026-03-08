@@ -1,0 +1,36 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Separator" %}
+{% set description = "Visual dividers — horizontal is classless, vertical and labeled variants use classes." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>&lt;hr&gt;</code></dt>
+    <dd>Horizontal separator. Styled automatically, no class needed.</dd>
+    <dt><code>.separator-vertical</code></dt>
+    <dd>Vertical line for side-by-side layouts.</dd>
+    <dt><code>.separator-label</code></dt>
+    <dd>Horizontal line with a centered text label.</dd>
+  </dl>
+
+  {% call example("Horizontal") %}
+<p>Content above</p>
+<hr>
+<p>Content below</p>
+  {% endcall %}
+
+  {% call example("Vertical") %}
+<div class="flex items-center gap-4" style="height:3rem">
+  <span>Left</span>
+  <span class="separator-vertical"></span>
+  <span>Right</span>
+</div>
+  {% endcall %}
+
+  {% call example("With Label") %}
+<div class="separator-label">Or continue with</div>
+  {% endcall %}
+
+{% endblock %}
