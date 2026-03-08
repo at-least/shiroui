@@ -71,4 +71,9 @@
     outline: 2px solid Highlight;
     box-shadow: none;
   }
+  :is(a, button).list-item:disabled,
+  :is(a, button).list-item[aria-disabled="true"] {
+    color: GrayText;
+    opacity: 1;
+  }
 }

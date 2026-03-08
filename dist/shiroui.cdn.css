@@ -945,6 +945,10 @@
         outline: 2px solid Highlight;
         box-shadow: none;
       }
+      :is(a, button).list-item:disabled, :is(a, button).list-item[aria-disabled="true"] {
+        color: GrayText;
+        opacity: 1;
+      }
     }
     .navbar {
       display: flex;
@@ -1005,6 +1009,10 @@
     @media (forced-colors: active) {
       .navbar .navbar-nav a[aria-current="page"], .navbar .navbar-nav a.active {
         text-decoration: underline;
+      }
+      .navbar .navbar-nav button:disabled, .navbar .navbar-nav button[aria-disabled="true"] {
+        color: GrayText;
+        opacity: 1;
       }
     }
     .pagination {

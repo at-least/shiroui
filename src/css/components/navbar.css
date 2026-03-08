@@ -54,4 +54,9 @@
   .navbar .navbar-nav a.active {
     text-decoration: underline;
   }
+  .navbar .navbar-nav button:disabled,
+  .navbar .navbar-nav button[aria-disabled="true"] {
+    color: GrayText;
+    opacity: 1;
+  }
 }
