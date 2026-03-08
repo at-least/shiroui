@@ -1,0 +1,53 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Text Field" %}
+{% set description = "Native input elements — styled classlessly within the .shiro scope." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>&lt;input&gt;</code></dt>
+    <dd>Text, email, password, search, url, tel, number — all styled automatically.</dd>
+  </dl>
+
+  {% call example("Types") %}
+<div class="space-y-5" style="max-width:320px">
+  <div>
+    <label for="tf-text">Name</label>
+    <input type="text" id="tf-text" placeholder="Kenya Hara">
+  </div>
+  <div>
+    <label for="tf-email">Email</label>
+    <input type="email" id="tf-email" placeholder="hara@ndc.co.jp">
+  </div>
+  <div>
+    <label for="tf-password">Password</label>
+    <input type="password" id="tf-password" value="shiroui">
+  </div>
+</div>
+  {% endcall %}
+
+  {% call example("Disabled") %}
+<div style="max-width:320px">
+  <label for="tf-disabled">Disabled</label>
+  <input type="text" id="tf-disabled" value="Cannot edit" disabled>
+</div>
+  {% endcall %}
+
+  {% call example("Read-only") %}
+<div style="max-width:320px">
+  <label for="tf-readonly">Read-only</label>
+  <input type="text" id="tf-readonly" value="Read only value" readonly>
+</div>
+  {% endcall %}
+
+  {% call example("Invalid") %}
+<div style="max-width:320px">
+  <label for="tf-invalid">Email</label>
+  <input type="email" id="tf-invalid" value="not-an-email" aria-invalid="true">
+  <small>Please enter a valid email address.</small>
+</div>
+  {% endcall %}
+
+{% endblock %}

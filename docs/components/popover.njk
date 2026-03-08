@@ -1,0 +1,28 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Popover" %}
+{% set description = "A floating surface — appears gently, like a note placed beside you." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>[popover]</code></dt>
+    <dd>Native popover attribute. Styled automatically.</dd>
+    <dt><code>.popover-menu</code></dt>
+    <dd>Action list variant with hover states. Combine with <code>[popover]</code>.</dd>
+  </dl>
+
+  <p class="text-tertiary-foreground">Requires <code>js/popover.js</code> for anchor positioning.</p>
+
+  {% call example("Popover Menu") %}
+<button class="btn-outlined" popovertarget="ex-popover">Actions</button>
+<div id="ex-popover" popover class="popover-menu">
+  <a href="#">Edit</a>
+  <a href="#">Duplicate</a>
+  <hr>
+  <a href="#">Delete</a>
+</div>
+  {% endcall %}
+
+{% endblock %}

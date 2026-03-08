@@ -1,0 +1,29 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Tabs" %}
+{% set description = "Horizontal navigation — active state indicated by a thin underline, like a careful mark with a pen." %}
+
+{% block content %}
+
+  <p class="text-tertiary-foreground">Requires <code>js/tabs.js</code> for panel switching.</p>
+
+  {% call example("Default") %}
+<div data-tabs>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="panel-1">Design</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-2">Code</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-3">Preview</button>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="panel-1">
+    <p>Design with emptiness as your foundation.</p>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="panel-2" hidden>
+    <p>Pure CSS on Tailwind v4 — no framework needed.</p>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="panel-3" hidden>
+    <p>Components render with quiet, paper-like surfaces.</p>
+  </div>
+</div>
+  {% endcall %}
+
+{% endblock %}

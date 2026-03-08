@@ -1,0 +1,24 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Table" %}
+{% set description = "Native table — styled classlessly with paper-like surfaces." %}
+
+{% block content %}
+
+  {% call example("Default") %}
+<table>
+  <thead>
+    <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Kenya Hara</td><td>Art Director</td><td>Active</td></tr>
+    <tr><td>Naoto Fukasawa</td><td>Product Designer</td><td>Active</td></tr>
+    <tr><td>Jasper Morrison</td><td>Industrial Designer</td><td>Away</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="3">3 members</td></tr>
+  </tfoot>
+</table>
+  {% endcall %}
+
+{% endblock %}

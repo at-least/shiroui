@@ -1,0 +1,32 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Tag" %}
+{% set description = "Small labels — quiet markers for categorization." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.tag</code></dt>
+    <dd>Default tag with subtle background.</dd>
+    <dt><code>.tag-outlined</code></dt>
+    <dd>Transparent with a thin border.</dd>
+  </dl>
+
+  {% call example("Variants") %}
+<div class="flex flex-wrap items-center gap-2">
+  <span class="tag">Default</span>
+  <span class="tag tag-outlined">Outlined</span>
+</div>
+  {% endcall %}
+
+  {% call example("Removable") %}
+<span class="tag">
+  Removable
+  <button aria-label="Remove">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</span>
+  {% endcall %}
+
+{% endblock %}

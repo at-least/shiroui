@@ -1,0 +1,25 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Checkbox" %}
+{% set description = "Native checkbox — styled classlessly within the .shiro scope." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>input[type="checkbox"]</code></dt>
+    <dd>Styled automatically. No class needed.</dd>
+  </dl>
+
+  {% call example("States") %}
+<div class="space-y-3">
+  <label><input type="checkbox"> Unchecked</label>
+  <label><input type="checkbox" checked> Checked</label>
+  <label><input type="checkbox" id="cb-indeterminate"> Indeterminate</label>
+  <label><input type="checkbox" disabled> Disabled</label>
+  <label><input type="checkbox" aria-invalid="true"> Invalid</label>
+</div>
+<script>document.getElementById('cb-indeterminate').indeterminate = true;</script>
+  {% endcall %}
+
+{% endblock %}

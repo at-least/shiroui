@@ -1,0 +1,25 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Button" %}
+{% set description = "Four variants — from definitive to quiet." %}
+
+{% block content %}
+
+  {% call example("Variants") %}
+<div class="flex flex-wrap gap-3">
+  <button class="btn-filled">Filled</button>
+  <button class="btn-outlined">Outlined</button>
+  <button class="btn-ghost">Ghost</button>
+  <button class="btn-muted">Muted</button>
+</div>
+  {% endcall %}
+
+  {% call example("Sizes") %}
+<div class="flex items-center gap-3">
+  <button class="btn-filled btn-small">Small</button>
+  <button class="btn-filled">Default</button>
+  <button class="btn-filled btn-large">Large</button>
+</div>
+  {% endcall %}
+
+{% endblock %}

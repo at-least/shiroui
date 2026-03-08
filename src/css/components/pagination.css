@@ -1,0 +1,58 @@
+/* ========== PAGINATION ========== */
+.pagination {
+  @apply flex items-center gap-1;
+  & a,
+  & button,
+  & span {
+    @apply inline-flex items-center justify-center text-[13px] text-tertiary-foreground no-underline cursor-pointer select-none;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.5rem;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+    transition:
+      color var(--transition-fast) var(--ease),
+      background-color var(--transition-fast) var(--ease);
+    &:hover {
+      color: var(--color-foreground);
+    }
+    &[aria-current="page"],
+    &.active {
+      color: var(--color-foreground);
+      font-weight: 500;
+    }
+    &:disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    &:focus-visible {
+      box-shadow: var(--focus-ring);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+    @media (pointer: coarse), (hover: none) {
+      min-width: 44px;
+      height: 44px;
+    }
+  }
+  & .pagination-ellipsis {
+    @apply cursor-default;
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .pagination a[aria-current="page"],
+  .pagination button.active {
+    border: 2px solid Highlight;
+    background: transparent;
+  }
+  .pagination a:focus-visible,
+  .pagination button:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}

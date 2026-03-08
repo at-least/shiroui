@@ -1,0 +1,28 @@
+{#
+  example(label, preview) — renders a code snippet with optional preview
+
+  Usage:
+    {% call example("Variants") %}
+    <div class="shiro">...</div>
+    {% endcall %}
+#}
+{% macro example(label="", preview=true) %}
+{%- set _body = caller() %}
+<section class="mt-12">
+  {%- if label %}
+  <h3 class="mb-4" style="font-size:16px;font-weight:500;letter-spacing:0.02em">{{ label }}</h3>
+  {%- endif %}
+  <div class="snippet">
+    {%- if preview %}
+    <div class="snippet-preview">
+      <figure class="shiro">{{ _body }}</figure>
+    </div>
+    {%- endif %}
+    <header>
+      <span>HTML</span>
+      <button aria-label="Copy code">Copy</button>
+    </header>
+    <pre><code class="language-html">{{ _body | dedent | highlight("html") }}</code></pre>
+  </div>
+</section>
+{% endmacro %}

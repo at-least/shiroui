@@ -1,0 +1,32 @@
+/* ========== BREADCRUMB ========== */
+.breadcrumb {
+  @apply flex items-center gap-1.5 text-[10px] text-tertiary-foreground;
+  letter-spacing: normal;
+  & a {
+    @apply text-tertiary-foreground no-underline;
+    transition: color var(--transition-fast) var(--ease);
+    &:hover {
+      color: var(--color-foreground);
+    }
+    &:focus-visible {
+      box-shadow: var(--focus-ring);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+  & > :not(:last-child)::after {
+    content: "/";
+    @apply ml-1.5 text-tertiary-foreground;
+    opacity: 0.5;
+  }
+  & > :last-child {
+    color: var(--color-foreground);
+  }
+}
+
+@media (forced-colors: active) {
+  .breadcrumb a:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}

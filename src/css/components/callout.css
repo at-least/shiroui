@@ -1,0 +1,24 @@
+/* ========== CALLOUT ==========
+ * A quiet notice — distinguished by a thin left border,
+ * like a marginal annotation.
+ */
+.callout {
+  @apply flex gap-4 py-4 pl-6 pr-5 text-[13px] leading-[1.8];
+  border-left: 1px solid var(--color-border-solid);
+  letter-spacing: normal;
+  & > svg:first-child {
+    @apply shrink-0 size-5 mt-0.5;
+    color: var(--color-tertiary-foreground);
+  }
+  & strong {
+    @apply block text-foreground font-normal mb-1;
+    font-size: 13px;
+    letter-spacing: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  .callout {
+    border: 1px solid ButtonText;
+  }
+}

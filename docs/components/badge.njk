@@ -1,0 +1,16 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Badge" %}
+{% set description = "Small status labels — quiet markers of state." %}
+
+{% block content %}
+
+  {% call example("Variants") %}
+<div class="flex flex-wrap items-center gap-3">
+  <span class="badge">Default</span>
+  <span class="badge badge-outlined">Outlined</span>
+  <span class="badge badge-filled">Filled</span>
+</div>
+  {% endcall %}
+
+{% endblock %}

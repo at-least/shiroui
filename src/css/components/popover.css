@@ -1,0 +1,66 @@
+/* ========== POPOVER ==========
+ * A floating surface — appears gently, like a note placed beside you.
+ */
+[popover] {
+  @apply p-5 text-card-foreground;
+  border: 1px solid var(--color-separator);
+  background: var(--color-card);
+  max-width: min(360px, calc(100vw - 2rem));
+  overflow-wrap: anywhere;
+  &:popover-open {
+    animation: slideUp var(--transition-normal) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:popover-open {
+      animation: none;
+    }
+  }
+}
+
+/* Popover menu — a list of actions */
+.popover-menu {
+  @apply p-1.5;
+  min-width: 180px;
+  & a,
+  & button {
+    @apply flex items-center gap-3 w-full px-3 py-2 text-[13px] text-foreground no-underline cursor-pointer;
+    font-weight: 400;
+    transition:
+      background-color var(--transition-fast) var(--ease),
+      color var(--transition-fast) var(--ease);
+    &:hover {
+      color: var(--color-tertiary-foreground);
+    }
+    &:focus-visible {
+      box-shadow: var(--focus-ring);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+    &:disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    & svg {
+      @apply size-4 shrink-0;
+      color: var(--color-tertiary-foreground);
+    }
+    @media (pointer: coarse), (hover: none) {
+      min-height: 44px;
+    }
+  }
+  & hr {
+    @apply my-1.5;
+  }
+}
+
+@media (forced-colors: active) {
+  [popover] {
+    border: 1px solid ButtonText;
+  }
+  .popover-menu a:focus-visible,
+  .popover-menu button:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}

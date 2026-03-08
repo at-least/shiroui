@@ -1,0 +1,33 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Disclosure Group" %}
+{% set description = "Expandable sections — content reveals itself slowly, like opening a folded letter." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.disclosure-group</code></dt>
+    <dd>Wraps multiple <code>&lt;details&gt;</code> into an accordion panel.</dd>
+  </dl>
+
+  <p class="text-tertiary-foreground">Requires <code>js/disclosure.js</code> for exclusive mode (one open at a time).</p>
+
+  {% call example("Disclosure Group") %}
+<div class="disclosure-group">
+  <details open>
+    <summary>What is Shiro UI?</summary>
+    <p>A Tailwind CSS v4 component library inspired by Kenya Hara's design philosophy of emptiness and restraint.</p>
+  </details>
+  <details>
+    <summary>Do I need a build step?</summary>
+    <p>No. You can use the CDN version with a single stylesheet link. For Tailwind users, import the plugin.</p>
+  </details>
+  <details>
+    <summary>Is JavaScript required?</summary>
+    <p>Most components are pure CSS. Optional JS files add interactivity for dialogs, tabs, popovers, and accordions.</p>
+  </details>
+</div>
+  {% endcall %}
+
+{% endblock %}

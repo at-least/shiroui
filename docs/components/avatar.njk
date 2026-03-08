@@ -1,0 +1,48 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Avatar" %}
+{% set description = "A circle — the simplest form. Quietly present." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.avatar</code></dt>
+    <dd>Default 40px circle with initials or image.</dd>
+    <dt><code>.avatar-sm</code></dt>
+    <dd>Small variant — 28px.</dd>
+    <dt><code>.avatar-lg</code></dt>
+    <dd>Large variant — 56px.</dd>
+    <dt><code>.avatar-xl</code></dt>
+    <dd>Extra-large variant — 80px.</dd>
+    <dt><code>.avatar-group</code></dt>
+    <dd>Overlapping stack of avatars.</dd>
+  </dl>
+
+  {% call example("Text Avatars") %}
+<div class="flex items-center gap-3">
+  <div class="avatar">KH</div>
+  <div class="avatar">SU</div>
+  <div class="avatar">MA</div>
+</div>
+  {% endcall %}
+
+  {% call example("Sizes") %}
+<div class="flex items-end gap-3">
+  <div class="avatar avatar-sm">SM</div>
+  <div class="avatar">MD</div>
+  <div class="avatar avatar-lg">LG</div>
+  <div class="avatar avatar-xl">XL</div>
+</div>
+  {% endcall %}
+
+  {% call example("Avatar Group") %}
+<div class="avatar-group">
+  <div class="avatar">A</div>
+  <div class="avatar">B</div>
+  <div class="avatar">C</div>
+  <div class="avatar">D</div>
+</div>
+  {% endcall %}
+
+{% endblock %}

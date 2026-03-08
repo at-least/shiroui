@@ -1,0 +1,52 @@
+/* ========== DISCLOSURE GROUP ==========
+ * Expandable sections — content reveals itself slowly.
+ */
+.disclosure-group {
+  @apply flex flex-col;
+  & > details {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  & > details + details {
+    border-top: 1px solid var(--color-separator);
+    @media (min-resolution: 2dppx) {
+      border-top-width: 0.5px;
+    }
+  }
+  & > details > summary {
+    @apply px-5 py-3.5 text-[13px] font-normal text-foreground cursor-pointer;
+    letter-spacing: normal;
+    border-radius: 0;
+    margin: 0;
+    transition: background-color var(--transition-fast) var(--ease);
+    @media (pointer: coarse), (hover: none) {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+    }
+    &:hover {
+      color: var(--color-tertiary-foreground);
+    }
+    &::marker {
+      color: var(--color-tertiary-foreground);
+    }
+    &:focus-visible {
+      box-shadow: var(--focus-ring);
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+    }
+  }
+  & > details > :not(summary) {
+    @apply px-5 pb-5;
+    @apply text-[13px] text-tertiary-foreground leading-[1.8];
+  }
+}
+
+@media (forced-colors: active) {
+  .disclosure-group > details > summary:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}

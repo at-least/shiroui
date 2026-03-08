@@ -1,0 +1,30 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Radio" %}
+{% set description = "Native radio buttons — styled classlessly within the .shiro scope." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>input[type="radio"]</code></dt>
+    <dd>Styled automatically. No class needed.</dd>
+  </dl>
+
+  {% call example("Radio Group") %}
+<fieldset>
+  <legend>Favorite season</legend>
+  <label><input type="radio" name="season" value="spring" checked> Spring</label>
+  <label><input type="radio" name="season" value="summer"> Summer</label>
+  <label><input type="radio" name="season" value="autumn"> Autumn</label>
+</fieldset>
+  {% endcall %}
+
+  {% call example("Disabled & Invalid") %}
+<div class="space-y-3">
+  <label><input type="radio" name="state-r" disabled> Disabled</label>
+  <label><input type="radio" name="invalid-r" aria-invalid="true"> Invalid</label>
+</div>
+  {% endcall %}
+
+{% endblock %}

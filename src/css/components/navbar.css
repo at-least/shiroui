@@ -1,0 +1,47 @@
+/* ========== NAVBAR ==========
+ * A horizontal bar — minimal, with generous spacing.
+ * Content is separated by emptiness, not dividers.
+ */
+.navbar {
+  @apply flex items-center gap-6 px-6 py-4;
+  min-height: 56px;
+  & .navbar-brand {
+    @apply text-[14px] font-bold text-foreground no-underline;
+    letter-spacing: 0.08em;
+  }
+  & .navbar-nav {
+    @apply flex items-center gap-1;
+    & a,
+    & button {
+      @apply px-3 py-2 text-[13px] text-tertiary-foreground no-underline cursor-pointer;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      transition:
+        color var(--transition-fast) var(--ease),
+        background-color var(--transition-fast) var(--ease);
+      &:hover {
+        color: var(--color-foreground);
+      }
+      &[aria-current="page"],
+      &.active {
+        color: var(--color-foreground);
+        font-weight: 500;
+      }
+      &:focus-visible {
+        box-shadow: var(--focus-ring);
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+      }
+    }
+  }
+  & .navbar-spacer {
+    @apply flex-1;
+  }
+}
+
+@media (forced-colors: active) {
+  .navbar .navbar-nav a[aria-current="page"],
+  .navbar .navbar-nav a.active {
+    text-decoration: underline;
+  }
+}

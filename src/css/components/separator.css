@@ -1,0 +1,42 @@
+/* ========== SEPARATOR ==========
+ * Horizontal <hr> is styled classless in elements.css.
+ * This file contains vertical and label variants only.
+ */
+.separator-vertical {
+  @apply block shrink-0 self-stretch;
+  width: 1px;
+  min-height: 1rem;
+  background: var(--color-separator);
+  @media (min-resolution: 2dppx) {
+    width: 0.5px;
+  }
+}
+
+.separator-label {
+  @apply flex items-center gap-4 my-6 text-[10px] text-tertiary-foreground;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  &::before,
+  &::after {
+    content: "";
+    @apply flex-1;
+    height: 1px;
+    background: var(--color-separator);
+    @media (min-resolution: 2dppx) {
+      height: 0.5px;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .separator-vertical {
+    background: ButtonText;
+  }
+  .separator-label {
+    color: CanvasText;
+  }
+  .separator-label::before,
+  .separator-label::after {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Getting Started",
+    "items": [
+      { "label": "Installation", "href": "installation.html" },
+      { "label": "Kitchen Sink", "href": "components/kitchen-sink.html" }
+    ]
+  },
+  {
+    "title": "Components",
+    "items": [
+      { "label": "Avatar", "href": "components/avatar.html" },
+      { "label": "Badge", "href": "components/badge.html" },
+      { "label": "Button", "href": "components/button.html" },
+      { "label": "Card", "href": "components/card.html" },
+      { "label": "Checkbox", "href": "components/checkbox.html" },
+      { "label": "Dialog", "href": "components/dialog.html" },
+      { "label": "Disclosure Group", "href": "components/disclosure-group.html" },
+      { "label": "List", "href": "components/list.html" },
+      { "label": "Navigation Bar", "href": "components/navbar.html" },
+      { "label": "Pagination", "href": "components/pagination.html" },
+      { "label": "Popover", "href": "components/popover.html" },
+      { "label": "Radio", "href": "components/radio.html" },
+      { "label": "Select", "href": "components/select.html" },
+      { "label": "Switch", "href": "components/switch.html" },
+      { "label": "Table", "href": "components/table.html" },
+      { "label": "Tabs", "href": "components/tabs.html" },
+      { "label": "Tag", "href": "components/tag.html" },
+      { "label": "Text Field", "href": "components/text-field.html" },
+      { "label": "Textarea", "href": "components/textarea.html" }
+    ]
+  }
+]

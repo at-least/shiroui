@@ -1,0 +1,21 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Card" %}
+{% set description = "Content separated by space alone." %}
+
+{% block content %}
+
+  {% call example("Default") %}
+<div class="card" style="max-width:360px">
+  <div class="flex items-center gap-3">
+    <div class="avatar">KH</div>
+    <div>
+      <p class="text-sm" style="font-weight:500">Kenya Hara</p>
+      <p class="text-xs text-tertiary-foreground">Art Director, MUJI</p>
+    </div>
+  </div>
+  <p class="text-sm text-tertiary-foreground">Designing the consciousness of emptiness — a state where the mind is open to all possibilities.</p>
+</div>
+  {% endcall %}
+
+{% endblock %}

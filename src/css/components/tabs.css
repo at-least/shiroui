@@ -1,0 +1,73 @@
+/* ========== TABS ==========
+ * Horizontal navigation — active state indicated by a thin
+ * underline, like a careful mark with a pen.
+ */
+.tabs {
+  @apply flex gap-0 border-b;
+  border-color: var(--color-separator);
+  @media (min-resolution: 2dppx) {
+    border-bottom-width: 0.5px;
+  }
+}
+
+.tab {
+  @apply relative px-5 py-3 text-[13px] text-tertiary-foreground cursor-pointer select-none;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  transition:
+    color var(--transition-fast) var(--ease),
+    background-color var(--transition-fast) var(--ease);
+  &:hover {
+    color: var(--color-foreground);
+  }
+  &[aria-selected="true"],
+  &.active {
+    color: var(--color-foreground);
+    font-weight: 500;
+    &::after {
+      content: "";
+      @apply absolute bottom-0 left-3 right-3;
+      height: 1.5px;
+      background: var(--color-foreground);
+    }
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  &:focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+  @media (pointer: coarse), (hover: none) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.tab-panel {
+  @apply py-5;
+  &[hidden] {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tabs {
+    border-bottom-color: ButtonText;
+  }
+  .tab[aria-selected="true"]::after,
+  .tab.active::after {
+    background: Highlight;
+  }
+  .tab:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+}

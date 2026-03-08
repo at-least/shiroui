@@ -1,0 +1,63 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Dialog" %}
+{% set description = "A quiet interruption — appears with a gentle fade." %}
+
+{% block content %}
+
+  <p class="text-tertiary-foreground">Requires <code>js/dialog.js</code> for close animation.</p>
+
+  {% call example("Modal Dialog") %}
+<button class="btn-outlined" onclick="document.getElementById('ex-dialog').showModal()">Open Dialog</button>
+<dialog id="ex-dialog">
+  <button class="dialog-close" aria-label="Close">
+    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <header>
+    <h2>Confirmation</h2>
+    <p>Are you sure you want to proceed?</p>
+  </header>
+  <footer>
+    <button class="btn-ghost" onclick="shiroDialog.close(document.getElementById('ex-dialog'))">Cancel</button>
+    <button class="btn-filled" onclick="shiroDialog.close(document.getElementById('ex-dialog'))">Confirm</button>
+  </footer>
+</dialog>
+  {% endcall %}
+
+  {% call example("With Content") %}
+<button class="btn-outlined" onclick="document.getElementById('ex-dialog-form').showModal()">Edit Profile</button>
+<dialog id="ex-dialog-form">
+  <button class="dialog-close" aria-label="Close">
+    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <header>
+    <h2>Edit Profile</h2>
+  </header>
+  <section>
+    <label for="dlg-name">Name</label>
+    <input type="text" id="dlg-name" value="Kenya Hara">
+    <label for="dlg-email">Email</label>
+    <input type="email" id="dlg-email" value="hara@ndc.co.jp">
+  </section>
+  <footer>
+    <button class="btn-ghost" onclick="shiroDialog.close(document.getElementById('ex-dialog-form'))">Cancel</button>
+    <button class="btn-filled" onclick="shiroDialog.close(document.getElementById('ex-dialog-form'))">Save</button>
+  </footer>
+</dialog>
+  {% endcall %}
+
+  {% call example("Destructive") %}
+<button class="btn-outlined" onclick="document.getElementById('ex-dialog-del').showModal()">Delete</button>
+<dialog id="ex-dialog-del">
+  <header>
+    <h2>Delete item?</h2>
+    <p>This action cannot be undone.</p>
+  </header>
+  <footer>
+    <button class="btn-ghost" onclick="shiroDialog.close(document.getElementById('ex-dialog-del'))">Cancel</button>
+    <button class="btn-filled" onclick="shiroDialog.close(document.getElementById('ex-dialog-del'))">Delete</button>
+  </footer>
+</dialog>
+  {% endcall %}
+
+{% endblock %}

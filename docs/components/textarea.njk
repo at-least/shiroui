@@ -1,0 +1,36 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Textarea" %}
+{% set description = "Native textarea — styled classlessly within the .shiro scope." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>&lt;textarea&gt;</code></dt>
+    <dd>Styled automatically. No class needed.</dd>
+  </dl>
+
+  {% call example("Default") %}
+<div style="max-width:400px">
+  <label for="ta-default">Message</label>
+  <textarea id="ta-default" rows="3" placeholder="Write something..."></textarea>
+</div>
+  {% endcall %}
+
+  {% call example("Disabled") %}
+<div style="max-width:400px">
+  <label for="ta-disabled">Message</label>
+  <textarea id="ta-disabled" rows="3" disabled>Cannot edit this text.</textarea>
+</div>
+  {% endcall %}
+
+  {% call example("Invalid") %}
+<div style="max-width:400px">
+  <label for="ta-invalid">Bio</label>
+  <textarea id="ta-invalid" rows="3" aria-invalid="true">Too short.</textarea>
+  <small>Bio must be at least 20 characters.</small>
+</div>
+  {% endcall %}
+
+{% endblock %}

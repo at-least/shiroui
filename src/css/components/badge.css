@@ -1,0 +1,23 @@
+/* ========== BADGE ==========
+ * A quiet label — distinguished by text alone.
+ */
+.badge {
+  @apply inline-flex items-center justify-center text-[10px] font-normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--color-tertiary-foreground);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.badge-outlined {
+  border-bottom: 1px solid var(--color-border-solid);
+  @media (min-resolution: 2dppx) {
+    border-bottom-width: 0.5px;
+  }
+}
+
+.badge-filled {
+  color: var(--color-foreground);
+}

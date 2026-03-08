@@ -1,0 +1,15 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Switch" %}
+{% set description = "A toggle — on or off, with a gentle slide." %}
+
+{% block content %}
+
+  {% call example("Default") %}
+<div class="space-y-3">
+  <label><input type="checkbox" role="switch"> Off</label>
+  <label><input type="checkbox" role="switch" checked> On</label>
+</div>
+  {% endcall %}
+
+{% endblock %}

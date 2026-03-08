@@ -1,0 +1,112 @@
+{% extends "_includes/layout.njk" %}
+{% set title = "Installation" %}
+
+{% block content %}
+
+  <div class="mt-12 space-y-12 text-[15px] leading-relaxed text-foreground">
+
+    <section>
+      <h2>CDN</h2>
+      <p class="mt-2 text-tertiary-foreground">The simplest way to get started. No build step needed.</p>
+      <div class="snippet mt-4">
+        <header>
+          <span>HTML</span>
+          <button aria-label="Copy code">Copy</button>
+        </header>
+        <pre><code class="language-html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/newlix/shiroui@main/dist/shiroui.cdn.css"&gt;
+
+&lt;!-- Optional: interactive components --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/newlix/shiroui@main/js/dialog.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/newlix/shiroui@main/js/tabs.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/newlix/shiroui@main/js/popover.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/newlix/shiroui@main/js/disclosure.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Package Manager</h2>
+      <p class="mt-2 text-tertiary-foreground">
+        Requires <a href="https://tailwindcss.com/docs/installation" target="_blank" class="text-foreground underline underline-offset-4">Tailwind CSS v4</a>.
+      </p>
+      <div class="snippet mt-4">
+        <header>
+          <nav>
+            <button data-tab="pm-npm" data-active>npm</button>
+            <button data-tab="pm-pnpm">pnpm</button>
+            <button data-tab="pm-bun">bun</button>
+          </nav>
+          <button aria-label="Copy code">Copy</button>
+        </header>
+        <pre data-panel="pm-npm" data-active><code class="language-bash">npm install shiroui@github:newlix/shiroui</code></pre>
+        <pre data-panel="pm-pnpm"><code class="language-bash">pnpm add shiroui@github:newlix/shiroui</code></pre>
+        <pre data-panel="pm-bun"><code class="language-bash">bun add github:newlix/shiroui</code></pre>
+      </div>
+      <p class="mt-3">In your main CSS file:</p>
+      <div class="snippet mt-3">
+        <header>
+          <span>CSS</span>
+          <button aria-label="Copy code">Copy</button>
+        </header>
+        <pre><code class="language-css">@import "tailwindcss";
+@import "shiroui";</code></pre>
+      </div>
+      <h3 class="mt-8" style="font-size:16px;font-weight:500;letter-spacing:0.02em">Interactive Components <span class="text-sm font-normal text-tertiary-foreground">(Optional)</span></h3>
+      <p class="mt-2 text-tertiary-foreground">
+        Most components are pure CSS. For interactive behavior (dialogs, tabs, popovers, accordions), import the JS files:
+      </p>
+      <div class="snippet mt-3">
+        <header>
+          <span>JS</span>
+          <button aria-label="Copy code">Copy</button>
+        </header>
+        <pre><code class="language-js">import "shiroui/dialog.js";
+import "shiroui/tabs.js";
+import "shiroui/popover.js";
+import "shiroui/disclosure.js";</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Activate Styles</h2>
+      <p class="mt-2 text-tertiary-foreground">
+        All Shiro UI styles are scoped. Add <code>.shiro</code> to an ancestor element to activate them.
+      </p>
+      <div class="snippet mt-4">
+        <header>
+          <span>HTML</span>
+          <button aria-label="Copy code">Copy</button>
+        </header>
+        <pre><code class="language-html">&lt;!-- Full page --&gt;
+&lt;body class="shiro"&gt;
+  &lt;h1&gt;Auto-styled heading&lt;/h1&gt;
+  &lt;button class="btn-filled"&gt;Click me&lt;/button&gt;
+&lt;/body&gt;
+
+&lt;!-- Or scope to a section --&gt;
+&lt;main class="shiro"&gt;
+  &lt;h1&gt;Styled here&lt;/h1&gt;
+  &lt;p&gt;Native elements are styled automatically.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+      </div>
+      <p class="mt-3 text-tertiary-foreground">
+        Use <code>.shiro-reset</code> to stop styles from leaking into nested third-party components.
+      </p>
+    </section>
+
+    <section>
+      <h2>Dark Mode</h2>
+      <p class="mt-2 text-tertiary-foreground">
+        Add the <code>dark</code> class to your <code>&lt;html&gt;</code> element:
+      </p>
+      <div class="snippet mt-4">
+        <header>
+          <span>JS</span>
+          <button aria-label="Copy code">Copy</button>
+        </header>
+        <pre><code class="language-js">document.documentElement.classList.toggle('dark');</code></pre>
+      </div>
+    </section>
+
+  </div>
+
+{% endblock %}

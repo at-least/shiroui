@@ -1,0 +1,253 @@
+{% extends "_includes/layout.njk" %}
+{% set title = "Kitchen Sink" %}
+{% set description = "Every component on one page." %}
+
+{% block content %}
+
+  <!-- ────────────────────── Typography ────────────────────── -->
+  <h2>Typography</h2>
+
+  <h1>Heading 1</h1>
+  <h2>Heading 2</h2>
+  <h3>Heading 3</h3>
+  <h4>Heading 4</h4>
+  <h5>Heading 5</h5>
+  <h6>Heading 6</h6>
+
+  <p>Body text with <a href="#">a link</a>, <strong>bold</strong>, <em>italic</em>, and <code>inline code</code>.</p>
+
+  <blockquote>Designing the consciousness of emptiness — a state where the mind is open to all possibilities.</blockquote>
+
+  <pre><code>const shiro = "白";
+console.log(shiro); // emptiness as potential</code></pre>
+
+  <p>Keyboard shortcut: <kbd>Ctrl</kbd> + <kbd>S</kbd>. Highlighted text: <mark>marked passage</mark>.</p>
+
+  <dl>
+    <dt>Ma (間)</dt>
+    <dd>The interval between — negative space as a design element.</dd>
+    <dt>Kuhaku (空白)</dt>
+    <dd>Emptiness — white is not absence but invitation.</dd>
+  </dl>
+
+  <!-- ────────────────────── Buttons ────────────────────── -->
+  <h2>Buttons</h2>
+
+  <div class="flex flex-wrap gap-3">
+    <button class="btn-filled">Filled</button>
+    <button class="btn-outlined">Outlined</button>
+    <button class="btn-ghost">Ghost</button>
+    <button class="btn-muted">Muted</button>
+  </div>
+
+  <div class="flex flex-wrap gap-3 mt-4">
+    <button class="btn-filled btn-small">Small</button>
+    <button class="btn-filled btn-large">Large</button>
+  </div>
+
+  <!-- ────────────────────── Cards ────────────────────── -->
+  <h2>Cards</h2>
+
+  <div class="grid grid-cols-2 gap-8">
+    <div class="card">
+      <h4>Paper Surface</h4>
+      <p class="text-tertiary-foreground text-sm">Content separated by space alone.</p>
+    </div>
+    <a href="#" class="card">
+      <h4>Interactive Card</h4>
+      <p class="text-tertiary-foreground text-sm">A quiet response to interaction.</p>
+    </a>
+  </div>
+
+  <!-- ────────────────────── Badges & Tags ────────────────────── -->
+  <h2>Badges & Tags</h2>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <span class="badge">Default</span>
+    <span class="badge badge-outlined">Outlined</span>
+    <span class="badge badge-filled">Filled</span>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2 mt-4">
+    <span class="tag">Default</span>
+    <span class="tag tag-outlined">Outlined</span>
+    <span class="tag">
+      Removable
+      <button aria-label="Remove">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </span>
+  </div>
+
+  <!-- ────────────────────── Avatars ────────────────────── -->
+  <h2>Avatars</h2>
+
+  <div class="flex items-end gap-3">
+    <div class="avatar avatar-sm">SM</div>
+    <div class="avatar">MD</div>
+    <div class="avatar avatar-lg">LG</div>
+    <div class="avatar avatar-xl">XL</div>
+  </div>
+
+  <!-- ────────────────────── List ────────────────────── -->
+  <h2>List</h2>
+
+  <div class="list" style="max-width:360px">
+    <a href="#" class="list-item">
+      <span>Profile</span>
+      <span>&rsaquo;</span>
+    </a>
+    <a href="#" class="list-item">
+      <span>Notifications</span>
+      <span>&rsaquo;</span>
+    </a>
+    <a href="#" class="list-item">
+      <span>Appearance</span>
+      <span>&rsaquo;</span>
+    </a>
+  </div>
+
+  <!-- ────────────────────── Tabs ────────────────────── -->
+  <h2>Tabs</h2>
+
+  <div data-tabs>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="ks-tab-1">Design</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="ks-tab-2">Code</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="ks-tab-3">Preview</button>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="ks-tab-1">
+      <p>Design with emptiness as your foundation.</p>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="ks-tab-2" hidden>
+      <p>Pure CSS on Tailwind v4.</p>
+    </div>
+    <div class="tab-panel" role="tabpanel" id="ks-tab-3" hidden>
+      <p>Quiet, paper-like surfaces.</p>
+    </div>
+  </div>
+
+  <!-- ────────────────────── Disclosure Group ────────────────────── -->
+  <h2>Disclosure Group</h2>
+
+  <div class="disclosure-group">
+    <details open>
+      <summary>What is Shiro UI?</summary>
+      <p>A Tailwind CSS v4 component library inspired by Kenya Hara's design philosophy.</p>
+    </details>
+    <details>
+      <summary>Do I need a build step?</summary>
+      <p>No. Use the CDN version or import the Tailwind plugin.</p>
+    </details>
+  </div>
+
+  <!-- ────────────────────── Dialog ────────────────────── -->
+  <h2>Dialog</h2>
+
+  <button class="btn-outlined" onclick="document.getElementById('ks-dialog').showModal()">Open Dialog</button>
+  <dialog id="ks-dialog">
+    <button class="dialog-close" aria-label="Close">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <header>
+      <h2>Confirmation</h2>
+      <p>Are you sure you want to proceed?</p>
+    </header>
+    <footer>
+      <button class="btn-ghost" onclick="shiroDialog.close(document.getElementById('ks-dialog'))">Cancel</button>
+      <button class="btn-filled" onclick="shiroDialog.close(document.getElementById('ks-dialog'))">Confirm</button>
+    </footer>
+  </dialog>
+
+  <!-- ────────────────────── Forms ────────────────────── -->
+  <h2>Forms</h2>
+
+  <div class="space-y-5" style="max-width:400px">
+    <div>
+      <label for="ks-name">Name</label>
+      <input type="text" id="ks-name" placeholder="Kenya Hara">
+    </div>
+    <div>
+      <label for="ks-email">Email</label>
+      <input type="email" id="ks-email" placeholder="hara@ndc.co.jp">
+    </div>
+    <div>
+      <label for="ks-message">Message</label>
+      <textarea id="ks-message" rows="3" placeholder="Write something..."></textarea>
+    </div>
+    <div>
+      <label for="ks-select">Category</label>
+      <select id="ks-select">
+        <option value="" disabled selected>Select a category</option>
+        <option>Design</option>
+        <option>Engineering</option>
+      </select>
+    </div>
+    <fieldset>
+      <legend>Options</legend>
+      <label><input type="checkbox" checked> Enable notifications</label>
+      <label><input type="checkbox"> Auto-save drafts</label>
+    </fieldset>
+    <fieldset>
+      <legend>Priority</legend>
+      <label><input type="radio" name="ks-priority" value="low"> Low</label>
+      <label><input type="radio" name="ks-priority" value="medium" checked> Medium</label>
+    </fieldset>
+    <div>
+      <label><input type="checkbox" role="switch" checked> Dark mode</label>
+    </div>
+  </div>
+
+  <!-- ────────────────────── Table ────────────────────── -->
+  <h2>Table</h2>
+
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Kenya Hara</td><td>Art Director</td><td><span class="badge">Active</span></td></tr>
+      <tr><td>Naoto Fukasawa</td><td>Product Designer</td><td><span class="badge">Active</span></td></tr>
+      <tr><td>Jasper Morrison</td><td>Industrial Designer</td><td><span class="badge badge-outlined">Away</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ────────────────────── Navigation ────────────────────── -->
+  <h2>Navigation</h2>
+
+  <nav class="navbar">
+    <a href="#" class="navbar-brand">Shiro</a>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-nav">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <nav class="breadcrumb mt-6" aria-label="Breadcrumb">
+    <a href="#">Home</a>
+    <a href="#">Components</a>
+    <span>Kitchen Sink</span>
+  </nav>
+
+  <nav class="pagination mt-6" aria-label="Pagination">
+    <a href="#">&lsaquo; Prev</a>
+    <a href="#">1</a>
+    <a href="#" aria-current="page">2</a>
+    <a href="#">3</a>
+    <a href="#">Next &rsaquo;</a>
+  </nav>
+
+  <!-- ────────────────────── Popover ────────────────────── -->
+  <h2>Popover</h2>
+
+  <button class="btn-outlined" popovertarget="ks-popover">Actions</button>
+  <div id="ks-popover" popover class="popover-menu">
+    <a href="#">Edit</a>
+    <a href="#">Duplicate</a>
+    <hr>
+    <a href="#">Delete</a>
+  </div>
+
+{% endblock %}

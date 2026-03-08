@@ -1,0 +1,346 @@
+@import "tailwindcss";
+@import "../src/css/shiroui.css";
+
+/* ─── Monochrome syntax highlighting — grayscale only ─── */
+.hljs {
+  color: var(--color-foreground);
+  background: transparent;
+}
+
+/* Comments — the quietest voice */
+.hljs-comment,
+.hljs-quote {
+  color: oklch(0.6 0 0);
+  font-style: normal;
+}
+
+/* Strings, values */
+.hljs-string,
+.hljs-number,
+.hljs-literal,
+.hljs-regexp {
+  color: oklch(0.45 0 0);
+}
+
+/* Keywords, tags — slightly bolder */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+
+/* Types, built-ins */
+.hljs-type,
+.hljs-built_in,
+.hljs-title,
+.hljs-class .hljs-title,
+.hljs-section {
+  color: oklch(0.35 0 0);
+}
+
+/* Attributes, properties */
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-symbol {
+  color: oklch(0.4 0 0);
+}
+
+/* Punctuation, operators — recede */
+.hljs-punctuation,
+.hljs-operator {
+  color: oklch(0.55 0 0);
+}
+
+/* Meta, preprocessor */
+.hljs-meta,
+.hljs-meta .hljs-keyword,
+.hljs-meta .hljs-string {
+  color: oklch(0.5 0 0);
+}
+
+/* Deletions / additions (diff) */
+.hljs-deletion {
+  text-decoration: line-through;
+  color: oklch(0.5 0 0);
+}
+
+.hljs-addition {
+  font-weight: 500;
+}
+
+
+/* ─── Docs Layout ─── */
+@layer components {
+  body {
+    --docs-sidebar-width: 240px;
+  }
+
+  #docs-sidebar {
+    @apply fixed left-0 top-0 bottom-0 z-40 flex flex-col;
+    width: var(--docs-sidebar-width);
+    background: var(--color-background);
+    border-right: 1px solid var(--color-separator);
+    @media (min-resolution: 2dppx) {
+      border-right-width: 0.5px;
+    }
+  }
+
+  body > main {
+    margin-left: var(--docs-sidebar-width);
+    min-height: 100vh;
+  }
+
+  [data-sidebar-overlay] {
+    @apply fixed inset-0 z-30;
+    background: var(--backdrop-bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal) var(--ease);
+  }
+
+  [data-sidebar-overlay][data-open] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  [data-sidebar-toggle] {
+    @apply hidden;
+  }
+
+  .docs-sidebar-header {
+    @apply flex items-center justify-between px-5 py-4 shrink-0;
+    border-bottom: 1px solid var(--color-separator);
+    @media (min-resolution: 2dppx) {
+      border-bottom-width: 0.5px;
+    }
+  }
+
+  .docs-icon-btn {
+    @apply inline-flex items-center justify-center size-7 p-0 cursor-pointer;
+    border-radius: var(--radius-sm);
+    color: var(--color-tertiary-foreground);
+    transition:
+      color var(--transition-fast) var(--ease),
+      background-color var(--transition-fast) var(--ease);
+    &:hover {
+      color: var(--color-foreground);
+    }
+    &:focus-visible {
+      box-shadow: var(--focus-ring);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Sidebar navigation */
+  .sidebar {
+    @apply flex-1 overflow-y-auto px-3 py-3;
+    & > div + div {
+      @apply mt-4;
+    }
+    & h2 {
+      @apply px-2 mb-1 text-[10px] font-normal text-tertiary-foreground;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    & a {
+      @apply block px-2 py-1.5 text-[13px] text-tertiary-foreground no-underline;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-sm);
+      transition:
+        color var(--transition-fast) var(--ease),
+        background-color var(--transition-fast) var(--ease);
+      &:hover {
+        color: var(--color-foreground);
+      }
+      &[data-active] {
+        color: var(--color-foreground);
+        font-weight: 500;
+      }
+    }
+  }
+
+  /* Doc page header */
+  .docs-page-header {
+    @apply mb-12 pb-10;
+    border-bottom: 1px solid var(--color-separator);
+    @media (min-resolution: 2dppx) {
+      border-bottom-width: 0.5px;
+    }
+    & h1 {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 1.5;
+      color: var(--color-foreground);
+      margin: 0;
+    }
+    & p {
+      @apply mt-3 text-[13px] text-tertiary-foreground leading-relaxed;
+      letter-spacing: normal;
+      max-width: 32rem;
+    }
+  }
+
+  /* ─── SNIPPET (Code Block — docs only) ─── */
+  .snippet {
+    @apply border overflow-hidden;
+    border-radius: var(--radius-lg);
+    & > pre {
+      @apply overflow-x-auto p-5 m-0 text-[13px] leading-relaxed;
+      border-radius: 0;
+      background: transparent;
+      & code,
+      & code[class*="language-"],
+      & code.hljs {
+        @apply font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[13px] font-normal p-0 rounded-none;
+        background: transparent;
+        color: var(--color-foreground);
+      }
+    }
+    & > header {
+      @apply flex items-center justify-between px-4 py-2 overflow-hidden;
+      border-bottom: 1px solid var(--color-separator);
+      & > span {
+        @apply text-[10px] font-normal text-tertiary-foreground;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        letter-spacing: 0.04em;
+      }
+      & > nav {
+        @apply flex gap-0.5;
+        & > button {
+          @apply px-2 py-1 text-[10px] font-normal text-tertiary-foreground;
+          border-radius: var(--radius-sm);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          transition:
+            color var(--transition-fast) var(--ease),
+            background-color var(--transition-fast) var(--ease);
+          &:hover {
+            color: var(--color-foreground);
+          }
+          &[data-active] {
+            color: var(--color-foreground);
+            font-weight: 500;
+          }
+        }
+      }
+      & > button {
+        @apply border px-2 py-1 text-[10px] font-normal;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        border-color: var(--color-border);
+        color: var(--color-tertiary-foreground);
+        opacity: 0;
+        transition:
+          color var(--transition-fast) var(--ease),
+          opacity var(--transition-fast) var(--ease);
+        &:hover {
+          color: var(--color-foreground);
+        }
+      }
+    }
+    &:hover > header > button {
+      opacity: 1;
+    }
+    @media (pointer: coarse), (hover: none) {
+      & > header > button {
+        opacity: 1;
+      }
+    }
+    & > .snippet-preview {
+      border-bottom: 1px solid var(--panel-border);
+      & > figure {
+        @apply py-6 px-6 m-0;
+      }
+    }
+    & > pre[data-panel]:not([data-active]) {
+      @apply hidden;
+    }
+  }
+
+  .snippet-preview > figure {
+    position: relative;
+    & > .card,
+    & > table,
+    & > .callout,
+    & > details,
+    & > input,
+    & > textarea,
+    & > select,
+    & > dialog,
+    & > .list,
+    & > form,
+    & > fieldset,
+    & > .shiro {
+      @apply w-full;
+    }
+  }
+
+  /* Mobile header bar */
+  .docs-mobile-bar {
+    @apply hidden fixed top-0 left-0 right-0 z-50 h-12 items-center justify-between px-4;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-separator);
+  }
+
+  [data-sidebar-toggle] .docs-icon-close {
+    display: none;
+  }
+
+  [data-sidebar-toggle][aria-expanded="true"] .docs-icon-open {
+    display: none;
+  }
+
+  [data-sidebar-toggle][aria-expanded="true"] .docs-icon-close {
+    display: block;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .docs-mobile-bar {
+      @apply flex;
+    }
+    #docs-sidebar {
+      width: 100%;
+      top: 48px;
+      height: calc(100vh - 48px);
+      transform: translateX(-100%);
+      transition: transform var(--transition-normal) var(--ease);
+      border-right: none;
+    }
+    #docs-sidebar[data-open] {
+      transform: translateX(0);
+    }
+    .docs-sidebar-header {
+      @apply hidden;
+    }
+    .sidebar a {
+      @apply text-[14px] py-2.5;
+    }
+    body > main {
+      margin-left: 0;
+      @apply pt-12;
+    }
+    [data-sidebar-toggle] {
+      @apply inline-flex items-center gap-2 text-[14px] font-normal cursor-pointer;
+      letter-spacing: 0.02em;
+      color: var(--color-foreground);
+      @media (pointer: coarse), (hover: none) {
+        min-height: 44px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #docs-sidebar {
+      transition: none;
+    }
+    [data-sidebar-overlay] {
+      transition: none;
+    }
+  }
+}

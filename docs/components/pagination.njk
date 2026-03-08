@@ -1,0 +1,28 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Pagination" %}
+{% set description = "Page navigation — numbered with quiet hover states." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.pagination</code></dt>
+    <dd>Flex container for page links.</dd>
+    <dt><code>.pagination-ellipsis</code></dt>
+    <dd>Non-interactive gap indicator.</dd>
+  </dl>
+
+  {% call example("Pagination") %}
+<nav class="pagination" aria-label="Pagination">
+  <a href="#">&lsaquo; Prev</a>
+  <a href="#">1</a>
+  <a href="#" aria-current="page">2</a>
+  <a href="#">3</a>
+  <span class="pagination-ellipsis">&hellip;</span>
+  <a href="#">12</a>
+  <a href="#">Next &rsaquo;</a>
+</nav>
+  {% endcall %}
+
+{% endblock %}

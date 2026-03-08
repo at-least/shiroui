@@ -1,0 +1,55 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "List" %}
+{% set description = "A vertical list — items separated by whisper-thin dividers." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>.list</code></dt>
+    <dd>Card-like container with dividers between children.</dd>
+    <dt><code>.list-item</code></dt>
+    <dd>A row within the list. Interactive when used on <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code>.</dd>
+    <dt><code>.list-header</code></dt>
+    <dd>Uppercase section header within the list.</dd>
+    <dt><code>.list-inset</code></dt>
+    <dd>Modifier on <code>.list</code> — dividers are inset from the left.</dd>
+  </dl>
+
+  {% call example("With Header") %}
+<div class="list" style="max-width:360px">
+  <div class="list-header">Settings</div>
+  <a href="#" class="list-item">
+    <span>Profile</span>
+    <span>&rsaquo;</span>
+  </a>
+  <a href="#" class="list-item">
+    <span>Notifications</span>
+    <span>&rsaquo;</span>
+  </a>
+  <a href="#" class="list-item">
+    <span>Appearance</span>
+    <span>&rsaquo;</span>
+  </a>
+</div>
+  {% endcall %}
+
+  {% call example("Inset Dividers") %}
+<div class="list list-inset" style="max-width:360px">
+  <div class="list-item">
+    <div class="avatar avatar-sm">KH</div>
+    <span>Kenya Hara</span>
+  </div>
+  <div class="list-item">
+    <div class="avatar avatar-sm">NI</div>
+    <span>Naoto Fukasawa</span>
+  </div>
+  <div class="list-item">
+    <div class="avatar avatar-sm">JI</div>
+    <span>Jasper Morrison</span>
+  </div>
+</div>
+  {% endcall %}
+
+{% endblock %}

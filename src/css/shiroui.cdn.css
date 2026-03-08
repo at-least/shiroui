@@ -1,0 +1,11 @@
+/*
+ * shiroui — CDN variant (includes Tailwind CSS)
+ *
+ * Usage:
+ *   <link rel="stylesheet" href="path/to/shiroui.cdn.css" />
+ *
+ * This file includes Tailwind CSS + shiroui in one bundle.
+ * source(none) ensures Tailwind only generates classes used in shiroui.css.
+ */
+@import "tailwindcss" source(none);
+@import "./shiroui.css";

@@ -1,0 +1,48 @@
+/* ========== AVATAR ==========
+ * A circle — the simplest form. Quietly present.
+ */
+.avatar {
+  @apply inline-flex items-center justify-center shrink-0 rounded-full overflow-hidden select-none;
+  width: 40px;
+  height: 40px;
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  & img {
+    @apply w-full h-full object-cover;
+  }
+}
+
+.avatar-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 10px;
+}
+
+.avatar-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 16px;
+}
+
+.avatar-xl {
+  width: 80px;
+  height: 80px;
+  font-size: 20px;
+}
+
+.avatar-group {
+  @apply flex;
+  & .avatar + .avatar {
+    margin-left: -8px;
+    box-shadow: 0 0 0 2px var(--color-background);
+  }
+}
+
+@media (forced-colors: active) {
+  .avatar {
+    border: 1px solid ButtonText;
+  }
+}

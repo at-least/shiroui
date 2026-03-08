@@ -1,0 +1,238 @@
+/*
+ * shiroui — UI components inspired by Kenya Hara's "Shiro" (白)
+ * Emptiness as potential. Restraint as eloquence.
+ * https://github.com/newlix/shiroui
+ *
+ * Usage:
+ *   @import "tailwindcss";
+ *   @import "shiroui";
+ */
+
+/* ─── CSS Variables ─── */
+:root {
+  /* Primary — pure black. The strongest statement is the quietest. */
+  --color-primary: oklch(0.145 0 0);
+  --color-primary-hover: oklch(0.25 0 0);
+  --color-primary-active: oklch(0.1 0 0);
+  --color-primary-foreground: #fff;
+
+  /* Backgrounds — white is white. 白 means white, not off-white.
+     Hara: "White is not a color. It is the origin." */
+  --color-background: #fff;
+  --color-foreground: oklch(0.145 0 0);
+
+  --color-card: #fff;
+  --color-card-foreground: oklch(0.145 0 0);
+
+  /* Secondary — the faintest gray, almost indistinguishable from white */
+  --color-secondary: oklch(0.97 0 0);
+  --color-secondary-hover: oklch(0.945 0 0);
+  --color-secondary-active: oklch(0.92 0 0);
+  --color-secondary-foreground: oklch(0.145 0 0);
+
+  /* Tertiary — neutral gray for quiet text */
+  --color-tertiary-foreground: oklch(0.588 0 0);
+
+  /* Borders — barely there, like pencil lines on white paper */
+  --color-border: oklch(0.88 0 0 / 0.6);
+  --color-border-solid: oklch(0.88 0 0);
+  --color-separator: oklch(0.93 0 0);
+
+  --input-border: oklch(0.82 0 0);
+  --input-border-hover: oklch(0.6 0 0);
+
+  /* Surface overlays — pure neutral layers. No warmth, no tint.
+     On white, these are barely visible — depth whispered, not shouted.
+     surface-1  →  table header, zebra stripe
+     surface-2  →  hover backgrounds
+     surface-3  →  active/pressed, code blocks
+     surface-4  →  emphasized surfaces */
+  --surface-1: oklch(0.5 0 0 / 0.03);
+  --surface-2: oklch(0.5 0 0 / 0.05);
+  --surface-3: oklch(0.5 0 0 / 0.07);
+  --surface-4: oklch(0.5 0 0 / 0.1);
+
+  --panel-border: oklch(0 0 0 / 0.04);
+  --panel-ring: none;
+  --float-ring-color: oklch(0 0 0 / 0.05);
+  --float-ring: none;
+
+  --backdrop-bg: oklch(0 0 0 / 0.3);
+
+  /* No shadows. Elevation is communicated through borders alone. */
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+
+  /* No border radius. Pure rectangles. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+
+  /* Transition timing — meditative pace, gentle deceleration.
+     No springs, no bouncing. Movement is quiet. */
+  --transition-fast: 0.2s;
+  --transition-normal: 0.35s;
+  --transition-slow: 0.5s;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --focus-ring: 0 0 0 2px oklch(0.145 0 0 / 0.3);
+
+  --mark-bg: oklch(0.94 0 0);
+
+  --avatar-bg: oklch(0.93 0 0);
+  --avatar-fg: oklch(0.5 0 0);
+}
+
+/* ─── Theme tokens (register names for Tailwind utilities) ─── */
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-active: var(--color-primary-active);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-active: var(--color-secondary-active);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-tertiary-foreground: var(--color-tertiary-foreground);
+  --color-border: var(--color-border);
+  --color-border-solid: var(--color-border-solid);
+  --color-separator: var(--color-separator);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+}
+
+/* ─── Base ─── */
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Clean system sans-serif stack, Japanese-design-friendly */
+    font-family:
+      "Inter", "Hiragino Sans", -apple-system, "Segoe UI",
+      system-ui, sans-serif;
+    letter-spacing: normal;
+    line-height: 1.8;
+  }
+
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+
+  /* Globally remove browser focus outlines — each component provides its own. */
+  .shiro :focus-visible,
+  .shiro:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  /* Fallback focus ring for bare interactive elements. */
+  .shiro :is(a, button, summary, [tabindex]):focus-visible {
+    box-shadow: var(--focus-ring);
+  }
+
+  /* Shared keyframes — quiet, gentle transitions only */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Reduced motion — respect user preference */
+  @media (prefers-reduced-motion: reduce) {
+    .shiro,
+    .shiro *,
+    .shiro *::before,
+    .shiro *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ─── Components ─── */
+@layer components {
+  @scope (.shiro) to (.shiro-reset) {
+    @import "./components/avatar.css";
+    @import "./components/badge.css";
+    @import "./components/breadcrumb.css";
+    @import "./components/button.css";
+    @import "./components/callout.css";
+    @import "./components/card.css";
+    @import "./components/dialog.css";
+    @import "./components/disclosure-group.css";
+    @import "./components/list.css";
+    @import "./components/navbar.css";
+    @import "./components/pagination.css";
+    @import "./components/popover.css";
+    @import "./components/progress.css";
+    @import "./components/separator.css";
+    @import "./components/tabs.css";
+    @import "./components/tag.css";
+    /* elements.css last — classless styles have lowest specificity intent */
+    @import "./components/elements.css";
+  }
+}

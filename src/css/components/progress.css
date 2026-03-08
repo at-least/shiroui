@@ -1,0 +1,36 @@
+/* ========== PROGRESS ==========
+ * A thin line that fills — quiet indication of movement.
+ */
+.progress {
+  @apply w-full overflow-hidden;
+  height: 1px;
+  background: var(--surface-3);
+  & > div {
+    height: 100%;
+    background: var(--color-foreground);
+    transition: width var(--transition-slow) var(--ease-out);
+  }
+}
+
+.progress-indeterminate {
+  @apply w-full overflow-hidden;
+  height: 1px;
+  background: var(--surface-3);
+  & > div {
+    height: 100%;
+    width: 40%;
+    background: var(--color-foreground);
+    animation: indeterminate 1.5s var(--ease) infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .progress,
+  .progress-indeterminate {
+    border: 1px solid ButtonText;
+  }
+  .progress > div,
+  .progress-indeterminate > div {
+    background: Highlight;
+  }
+}

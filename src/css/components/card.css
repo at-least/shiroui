@@ -1,0 +1,43 @@
+/* ========== CARD ==========
+ * Content floats on white — separated by space alone.
+ */
+.card {
+  @apply bg-card text-card-foreground p-8 flex flex-col gap-5;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+:is(a, button).card {
+  cursor: pointer;
+  transition: color var(--transition-fast) var(--ease);
+  text-decoration: none;
+  color: inherit;
+  @media (pointer: coarse), (hover: none) {
+    min-height: 44px;
+  }
+  &:hover {
+    color: var(--color-tertiary-foreground);
+  }
+  &:focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(a, button).card:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
+  }
+  :is(a, button).card:disabled,
+  :is(a, button).card[aria-disabled="true"] {
+    color: GrayText;
+    opacity: 1;
+  }
+}

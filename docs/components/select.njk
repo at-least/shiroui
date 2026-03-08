@@ -1,0 +1,46 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Select" %}
+{% set description = "Native select element — styled classlessly with a custom chevron." %}
+
+{% block content %}
+
+  <h2>Selectors</h2>
+  <dl>
+    <dt><code>&lt;select&gt;</code></dt>
+    <dd>Styled automatically. No class needed.</dd>
+  </dl>
+
+  {% call example("Default") %}
+<div style="max-width:320px">
+  <label for="sel-default">Category</label>
+  <select id="sel-default">
+    <option value="" disabled selected>Select a category</option>
+    <option>Design</option>
+    <option>Engineering</option>
+    <option>Research</option>
+  </select>
+</div>
+  {% endcall %}
+
+  {% call example("Disabled") %}
+<div style="max-width:320px">
+  <label for="sel-disabled">Category</label>
+  <select id="sel-disabled" disabled>
+    <option>Design</option>
+  </select>
+</div>
+  {% endcall %}
+
+  {% call example("Invalid") %}
+<div style="max-width:320px">
+  <label for="sel-invalid">Category</label>
+  <select id="sel-invalid" aria-invalid="true">
+    <option value="" disabled selected>Select a category</option>
+    <option>Design</option>
+  </select>
+  <small>Please select a category.</small>
+</div>
+  {% endcall %}
+
+{% endblock %}
