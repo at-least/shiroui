@@ -32,6 +32,11 @@
     outline: 2px solid transparent;
     outline-offset: -2px;
   }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
   @media (pointer: coarse), (hover: none) {
     min-height: 56px;
   }

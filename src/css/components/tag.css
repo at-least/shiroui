@@ -26,8 +26,33 @@
   &:hover {
     color: var(--color-foreground);
   }
+  &:focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  @media (pointer: coarse), (hover: none) {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -15px;
+    }
+  }
   & svg {
     width: 10px;
     height: 10px;
+  }
+}
+
+@media (forced-colors: active) {
+  .tag > button:focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
   }
 }

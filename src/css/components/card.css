@@ -9,7 +9,9 @@
 
 :is(a, button).card {
   cursor: pointer;
-  transition: color var(--transition-fast) var(--ease);
+  transition:
+    color var(--transition-fast) var(--ease),
+    background-color var(--transition-fast) var(--ease);
   text-decoration: none;
   color: inherit;
   @media (pointer: coarse), (hover: none) {
@@ -17,6 +19,10 @@
   }
   &:hover {
     color: var(--color-tertiary-foreground);
+  }
+  &:active {
+    color: var(--color-tertiary-foreground);
+    background: var(--surface-2);
   }
   &:focus-visible {
     box-shadow: var(--focus-ring);

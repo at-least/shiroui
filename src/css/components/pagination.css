@@ -38,9 +38,7 @@
   }
   & .pagination-ellipsis {
     @apply cursor-default;
-    &:hover {
-      background: transparent;
-    }
+    pointer-events: none;
   }
 }
 

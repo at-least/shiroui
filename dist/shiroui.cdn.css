@@ -238,7 +238,7 @@
   --transition-slow: 0.5s;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --focus-ring: 0 0 0 2px oklch(0.145 0 0 / 0.3);
+  --focus-ring: 0 0 0 2px oklch(0.145 0 0 / 0.8);
   --mark-bg: oklch(0.94 0 0);
   --avatar-bg: oklch(0.93 0 0);
   --avatar-fg: oklch(0.5 0 0);
@@ -409,6 +409,11 @@
           outline: 2px solid transparent;
           outline-offset: 2px;
         }
+        @media (pointer: coarse), (hover: none) {
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+        }
       }
       & > :not(:last-child)::after {
         content: "/";
@@ -475,6 +480,10 @@
       &:hover {
         border-color: var(--color-foreground);
       }
+      &:active {
+        border-color: var(--color-foreground);
+        background: var(--surface-2);
+      }
     }
     .btn-ghost {
       background-color: transparent;
@@ -482,12 +491,20 @@
       &:hover {
         color: var(--color-tertiary-foreground);
       }
+      &:active {
+        color: var(--color-tertiary-foreground);
+        background: var(--surface-2);
+      }
     }
     .btn-muted {
       background-color: transparent;
       color: var(--color-tertiary-foreground);
       &:hover {
         color: var(--color-foreground);
+      }
+      &:active {
+        color: var(--color-foreground);
+        background: var(--surface-2);
       }
     }
     .btn-small {
@@ -616,7 +633,7 @@
     }
     :is(a, button).card {
       cursor: pointer;
-      transition: color var(--transition-fast) var(--ease);
+      transition: color var(--transition-fast) var(--ease), background-color var(--transition-fast) var(--ease);
       text-decoration: none;
       color: inherit;
       @media (pointer: coarse), (hover: none) {
@@ -624,6 +641,10 @@
       }
       &:hover {
         color: var(--color-tertiary-foreground);
+      }
+      &:active {
+        color: var(--color-tertiary-foreground);
+        background: var(--surface-2);
       }
       &:focus-visible {
         box-shadow: var(--focus-ring);
@@ -885,6 +906,10 @@
         outline: 2px solid transparent;
         outline-offset: -2px;
       }
+      &:disabled, &[aria-disabled="true"] {
+        opacity: 0.35;
+        pointer-events: none;
+      }
       @media (pointer: coarse), (hover: none) {
         min-height: 56px;
       }
@@ -962,6 +987,15 @@
             outline: 2px solid transparent;
             outline-offset: 2px;
           }
+          &:disabled, &[aria-disabled="true"] {
+            opacity: 0.35;
+            pointer-events: none;
+          }
+          @media (pointer: coarse), (hover: none) {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+          }
         }
       }
       & .navbar-spacer {
@@ -1016,9 +1050,7 @@
       }
       & .pagination-ellipsis {
         cursor: default;
-        &:hover {
-          background: transparent;
-        }
+        pointer-events: none;
       }
     }
     @media (forced-colors: active) {
@@ -1274,9 +1306,32 @@
       &:hover {
         color: var(--color-foreground);
       }
+      &:focus-visible {
+        box-shadow: var(--focus-ring);
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+      }
+      &:disabled, &[aria-disabled="true"] {
+        opacity: 0.35;
+        pointer-events: none;
+      }
+      @media (pointer: coarse), (hover: none) {
+        position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          inset: -15px;
+        }
+      }
       & svg {
         width: 10px;
         height: 10px;
+      }
+    }
+    @media (forced-colors: active) {
+      .tag > button:focus-visible {
+        outline: 2px solid Highlight;
+        box-shadow: none;
       }
     }
     :scope.shiro-fixed {

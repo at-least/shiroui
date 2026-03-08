@@ -51,6 +51,10 @@
   &:hover {
     border-color: var(--color-foreground);
   }
+  &:active {
+    border-color: var(--color-foreground);
+    background: var(--surface-2);
+  }
 }
 
 .btn-ghost {
@@ -58,12 +62,20 @@
   &:hover {
     color: var(--color-tertiary-foreground);
   }
+  &:active {
+    color: var(--color-tertiary-foreground);
+    background: var(--surface-2);
+  }
 }
 
 .btn-muted {
   @apply bg-transparent text-tertiary-foreground;
   &:hover {
     color: var(--color-foreground);
+  }
+  &:active {
+    color: var(--color-foreground);
+    background: var(--surface-2);
   }
 }
 

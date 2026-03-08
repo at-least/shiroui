@@ -13,6 +13,11 @@
       outline: 2px solid transparent;
       outline-offset: 2px;
     }
+    @media (pointer: coarse), (hover: none) {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
   }
   & > :not(:last-child)::after {
     content: "/";
