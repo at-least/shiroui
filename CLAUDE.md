@@ -39,7 +39,7 @@ npm test                 # run Playwright tests
 - **`.shiro` scope** — all component CSS lives inside `@scope(.shiro) to (.shiro-reset)`. Users must add `.shiro` to an ancestor element. `.shiro-reset` creates escape boundaries.
 - **Component CSS** — each component in `src/css/components/*.css`, imported by `shiroui.css` inside `@layer components` within the `@scope(.shiro)` block.
 - **Component JS** — vanilla JS, no dependencies. Each file is self-contained (IIFE).
-- **Dark mode** — class-based (`.dark` on `<html>`). All CSS variables swap in `.dark {}` block.
+- **Dark mode** — not yet implemented. Planned as class-based (`.dark` on `<html>`) with CSS variable overrides.
 
 ## Typography System (matched to hara.ndc.co.jp)
 

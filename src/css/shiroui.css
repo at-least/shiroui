@@ -24,7 +24,9 @@
   --color-card: #fff;
   --color-card-foreground: oklch(0.145 0 0);
 
-  /* Secondary — the faintest gray, almost indistinguishable from white */
+  /* Secondary — the faintest gray, almost indistinguishable from white.
+     Not used by components internally; exposed via @theme for Tailwind
+     utilities (bg-secondary, text-secondary-foreground, etc.). */
   --color-secondary: oklch(0.97 0 0);
   --color-secondary-hover: oklch(0.945 0 0);
   --color-secondary-active: oklch(0.92 0 0);
