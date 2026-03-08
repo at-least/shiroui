@@ -2,6 +2,7 @@
   {
     "title": "Getting Started",
     "items": [
+      { "label": "Introduction", "href": "index.html" },
       { "label": "Installation", "href": "installation.html" },
       { "label": "Kitchen Sink", "href": "components/kitchen-sink.html" }
     ]
