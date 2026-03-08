@@ -5,7 +5,6 @@
   @apply flex flex-col;
   & > details {
     border: none;
-    border-radius: 0;
     box-shadow: none;
     padding: 0;
   }
@@ -18,7 +17,6 @@
   & > details > summary {
     @apply px-5 py-3.5 text-[13px] font-normal text-foreground cursor-pointer;
     letter-spacing: normal;
-    border-radius: 0;
     margin: 0;
     transition: background-color var(--transition-fast) var(--ease);
     @media (pointer: coarse), (hover: none) {

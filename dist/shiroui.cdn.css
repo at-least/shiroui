@@ -285,16 +285,6 @@
       transform: translateY(0);
     }
   }
-  @keyframes slideDown {
-    from {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-  }
   @keyframes indeterminate {
     0% {
       transform: translateX(-100%);
@@ -810,7 +800,6 @@
       flex-direction: column;
       & > details {
         border: none;
-        border-radius: 0;
         box-shadow: none;
         padding: 0;
       }
@@ -829,7 +818,6 @@
         font-weight: var(--font-weight-normal);
         color: var(--color-foreground);
         letter-spacing: normal;
-        border-radius: 0;
         margin: 0;
         transition: background-color var(--transition-fast) var(--ease);
         @media (pointer: coarse), (hover: none) {
@@ -1071,7 +1059,7 @@
       }
     }
     @media (forced-colors: active) {
-      .pagination a[aria-current="page"], .pagination button.active {
+      .pagination :is(a, button, span):is([aria-current="page"], .active) {
         border: 2px solid Highlight;
         background: transparent;
       }
