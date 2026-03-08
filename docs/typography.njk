@@ -1,0 +1,133 @@
+{% extends "_includes/layout.njk" %}
+{% from "_includes/macros.njk" import example %}
+{% set title = "Typography" %}
+{% set description = "Flat hierarchy — distinction through weight and spacing, not size. Matched to hara.ndc.co.jp." %}
+
+{% block content %}
+
+  {% call example("Font sizes") %}
+<table>
+  <thead>
+    <tr>
+      <th>Element</th>
+      <th>Size</th>
+      <th>Weight</th>
+      <th>Letter-spacing</th>
+      <th>Line height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Body</td>
+      <td>13px</td>
+      <td>400</td>
+      <td>normal</td>
+      <td>1.8</td>
+    </tr>
+    <tr>
+      <td><code>h1</code></td>
+      <td>16px</td>
+      <td>400</td>
+      <td>normal</td>
+      <td>1.5</td>
+    </tr>
+    <tr>
+      <td><code>h2</code></td>
+      <td>14px</td>
+      <td>700</td>
+      <td>0.08em</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <td><code>h3</code></td>
+      <td>14px</td>
+      <td>400</td>
+      <td>normal</td>
+      <td>1.5</td>
+    </tr>
+    <tr>
+      <td><code>h4</code></td>
+      <td>13px</td>
+      <td>400</td>
+      <td>normal</td>
+      <td>1.5</td>
+    </tr>
+    <tr>
+      <td><code>h5</code>, <code>h6</code></td>
+      <td>10px</td>
+      <td>400</td>
+      <td>0.06em</td>
+      <td>1.5</td>
+    </tr>
+    <tr>
+      <td><code>small</code></td>
+      <td>13px</td>
+      <td>400</td>
+      <td>normal</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><code>code</code></td>
+      <td>13px</td>
+      <td>400</td>
+      <td>normal</td>
+      <td>1.5</td>
+    </tr>
+  </tbody>
+</table>
+  {% endcall %}
+
+  {% call example("Headings") %}
+<h1>Heading 1</h1>
+<h2>Heading 2</h2>
+<h3>Heading 3</h3>
+<h4>Heading 4</h4>
+<h5>Heading 5</h5>
+<h6>Heading 6</h6>
+  {% endcall %}
+
+  {% call example("Paragraphs &amp; links") %}
+<p>Hierarchy is communicated through spacing and weight, not size. Only h2 uses bold. The result is a flat, quiet typographic system where every element knows its place without shouting.</p>
+<p>When typography is restrained, the <a href="#">content itself</a> becomes the focus.</p>
+  {% endcall %}
+
+  {% call example("Inline text") %}
+<p>Use <code>@import "shiroui"</code> alongside Tailwind to include all styles.</p>
+<p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>
+<p>Use <mark>mark</mark> to <mark>highlight</mark> important text.</p>
+<p>Build interfaces with <abbr title="Cascading Style Sheets">CSS</abbr> and <abbr title="HyperText Markup Language">HTML</abbr>.</p>
+<p><small>Helper text at body size in tertiary color.</small></p>
+  {% endcall %}
+
+  {% call example("Blockquote") %}
+<blockquote>
+  White is not a color. It is a state — openness, potential, the moment before.
+</blockquote>
+  {% endcall %}
+
+  {% call example("Unordered list") %}
+<ul>
+  <li>Pure CSS components, no framework required</li>
+  <li>Tailwind v4 plugin architecture</li>
+  <li>Scoped via <code>.shiro</code> class</li>
+</ul>
+  {% endcall %}
+
+  {% call example("Ordered list") %}
+<ol>
+  <li>Import Tailwind CSS</li>
+  <li>Import shiroui</li>
+  <li>Add <code>.shiro</code> to an ancestor element</li>
+</ol>
+  {% endcall %}
+
+  {% call example("Description list") %}
+<dl>
+  <dt>Shiro UI</dt>
+  <dd>UI components inspired by Kenya Hara's design philosophy.</dd>
+  <dt>Scope</dt>
+  <dd>All component CSS lives inside <code>@scope(.shiro)</code>.</dd>
+</dl>
+  {% endcall %}
+
+{% endblock %}

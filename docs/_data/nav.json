@@ -4,6 +4,7 @@
     "items": [
       { "label": "Introduction", "href": "index.html" },
       { "label": "Installation", "href": "installation.html" },
+      { "label": "Typography", "href": "typography.html" },
       { "label": "Kitchen Sink", "href": "components/kitchen-sink.html" }
     ]
   },
