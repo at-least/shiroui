@@ -10,6 +10,7 @@
 {%- set _body = caller() %}
 <section class="mt-12">
   {%- if label %}
+  {# Docs-specific: intentionally larger than CLAUDE.md H3 (14px/400) for visual hierarchy in examples #}
   <h3 class="mb-4" style="font-size:16px;font-weight:500;letter-spacing:0.02em">{{ label }}</h3>
   {%- endif %}
   <div class="snippet">
